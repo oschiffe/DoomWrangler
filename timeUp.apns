@@ -1,0 +1,14 @@
+{
+  "aps": {
+    "alert": {
+      "title": "Time's Up, Partner!",
+      "body": "Your screen time is over. Take a break and rest your eyes!"
+    },
+    "badge": 1,
+    "sound": "default",
+    "category": "TIME_UP_CATEGORY"
+  },
+  "userInfo": {
+    "notificationType": "timeUp"
+  }
+} 

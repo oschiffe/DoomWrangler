@@ -1,0 +1,50 @@
+name: DoomWrangler
+options:
+  bundleIdPrefix: com.doomteem
+  deploymentTarget:
+    iOS: 16.0
+
+targets:
+  DoomWrangler:
+    type: application
+    platform: iOS
+    sources:
+      - DoomWrangler
+      - path: DoomWrangler/Build
+        excludes: ["**"]
+    settings:
+      base:
+        INFOPLIST_FILE: DoomWrangler/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.doomteem.DoomWrangler
+        DEVELOPMENT_TEAM: "L3GNJK6833"
+    entitlements:
+      path: DoomWrangler.entitlements
+    dependencies:
+      - target: DoomWranglerMonitor
+
+  DoomWranglerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - DoomWranglerTests
+    dependencies:
+      - target: DoomWrangler
+    settings:
+      base:
+        INFOPLIST_FILE: DoomWranglerTests/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.doomteem.DoomWranglerTests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/DoomWrangler.app/DoomWrangler
+        DEVELOPMENT_TEAM: "L3GNJK6833"
+
+  DoomWranglerMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - DoomWranglerMonitor
+    settings:
+      base:
+        INFOPLIST_FILE: DoomWranglerMonitor/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.doomteem.DoomWrangler.monitor
+        DEVELOPMENT_TEAM: "L3GNJK6833"
+    entitlements:
+      path: DoomWranglerMonitor/DoomWranglerMonitor.entitlements

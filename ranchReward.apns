@@ -1,0 +1,15 @@
+{
+  "aps": {
+    "alert": {
+      "title": "New Ranch Reward!",
+      "body": "You've earned a new item for your ranch! Come check it out, pardner!"
+    },
+    "badge": 1,
+    "sound": "default",
+    "category": "RANCH_REWARD_CATEGORY"
+  },
+  "userInfo": {
+    "notificationType": "ranchReward",
+    "rewardId": "cow_01"
+  }
+} 

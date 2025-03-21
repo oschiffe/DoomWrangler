@@ -1,0 +1,1 @@
+// This file can be deleted since RanchItemView is defined in RanchView.swift 
