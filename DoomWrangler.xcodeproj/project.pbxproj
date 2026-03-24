@@ -38,6 +38,7 @@
 		BD48097B121070F89234F5CE /* NotificationNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6CDDCAB92D7E2CBCAB97676 /* NotificationNames.swift */; };
 		BDB40C0D49F7F5FFFBE6D458 /* SampleApps.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F17507F81A92082C584065 /* SampleApps.swift */; };
 		BF824E93FA8896180CF6B550 /* DoomWranglerMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF480B2A6F29134B6C35F279 /* DoomWranglerMonitor.swift */; };
+		CB9011A3A7FE4F5EBD1DD017 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3AB39A3A8FE4F5EBD1DD017 /* OnboardingView.swift */; };
 		C208066E80C3C51DA3A99A23 /* DoomWranglerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7963CB104D759F13628941D6 /* DoomWranglerTests.swift */; };
 		C5994BDF66FDD75C5DBB6817 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71954F0DCE7B034EF9184F55 /* ContentView.swift */; };
 		CCB722DDFDF04AAE55009F78 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8B9ABCD8C40C290C0ED7600 /* Notifications.swift */; };
@@ -116,6 +117,7 @@
 		C03C74A6A06961E7322B2E13 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		C45E961352C6551FDEEFD39E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C6F17507F81A92082C584065 /* SampleApps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleApps.swift; sourceTree = "<group>"; };
+		D3AB39A3A8FE4F5EBD1DD017 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		CCEB6803A201D7D5FDAE89D4 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		CE85937A6E5E7505D962AB26 /* DoomWranglerMonitor.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DoomWranglerMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D5FD843C47505E03377A06DF /* AppSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSelectionView.swift; sourceTree = "<group>"; };
@@ -209,6 +211,7 @@
 				71BD60FCF113DC2AD7675AFF /* Models.swift */,
 				BFB9024244BB5B1CCB93A988 /* NotificationHandler.swift */,
 				F6CDDCAB92D7E2CBCAB97676 /* NotificationNames.swift */,
+				D3AB39A3A8FE4F5EBD1DD017 /* OnboardingView.swift */,
 				E8B9ABCD8C40C290C0ED7600 /* Notifications.swift */,
 				7E1E73E163B21CAB98F466AD /* PixelArtShowcaseView.swift */,
 				4B790DB653584653C05A0A1C /* PixelArtView.swift */,
@@ -352,6 +355,7 @@
 				8499CCF6D608C4DEB2B281B0 /* Models.swift in Sources */,
 				02CEAC43618A48EAADB3FCE2 /* NotificationHandler.swift in Sources */,
 				BD48097B121070F89234F5CE /* NotificationNames.swift in Sources */,
+				CB9011A3A7FE4F5EBD1DD017 /* OnboardingView.swift in Sources */,
 				CCB722DDFDF04AAE55009F78 /* Notifications.swift in Sources */,
 				45813B3C1E693051E45FB08F /* PixelArtShowcaseView.swift in Sources */,
 				7A7FCB354869586F897A1279 /* PixelArtView.swift in Sources */,

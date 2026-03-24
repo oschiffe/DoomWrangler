@@ -7,10 +7,7 @@
 
 import SwiftUI
 import FamilyControls
-
-// We need to add an explicit import for the file containing MicroCowboyView
-// This would only be necessary if it's in a different module
-// import MicroCowboy 
+import UIKit
 
 // Enum to define tab sections of the app
 enum Tab {
@@ -29,12 +26,12 @@ struct ContentView: View {
     @AppStorage("firstLaunch") private var firstLaunch = true
     @State private var showCowboyAnimation = false
     @State private var selectedTab: Tab = .screening
-    @State private var showNeedsPermissionAlert = false
-    @State private var showStatsView = false
+    @State private var showOnboarding = false
     @State private var showingTestMiniGame = false
     @State private var showAppSelection = false
     @State private var showSuccessPopup = false
-    @State private var selection: ActivitySelection?
+    @State private var latestEventSummary: String = "No monitoring events yet."
+    @State private var goalMinutes: Double = 120
     
     var body: some View {
         ZStack {
@@ -100,27 +97,67 @@ struct ContentView: View {
                             .padding()
                             .background(Color.black.opacity(0.7))
                             .cornerRadius(10)
+
+                        VStack(spacing: 8) {
+                            Text(screenTimeManager.stateMessage)
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundColor(statusColor(for: screenTimeManager.monitorState))
+                            Text("Apps selected: \(screenTimeManager.selectedApps.count)  |  Goal: \(Int(screenTimeManager.dailyGoal / 60)) min")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundColor(.white.opacity(0.9))
+                            Text(latestEventSummary)
+                                .font(.system(size: 12, weight: .regular))
+                                .foregroundColor(.white.opacity(0.75))
+                                .multilineTextAlignment(.center)
+                        }
+                        .padding(10)
+                        .background(Color.black.opacity(0.45))
+                        .cornerRadius(10)
                         
                         Button(action: {
-                            ErrorHandler.shared.log("Start Monitoring button tapped", level: .info)
-                            // Request authorization before starting monitoring
-                            screenTimeManager.requestAuthorization()
+                            if screenTimeManager.isMonitoringActive {
+                                ErrorHandler.shared.log("Stop Monitoring button tapped", level: .info)
+                                screenTimeManager.stopMonitoringFlow()
+                            } else {
+                                ErrorHandler.shared.log("Start Monitoring button tapped", level: .info)
+                                screenTimeManager.startMonitoringFlow()
+                            }
+                            refreshLatestEventSummary()
                         }) {
-                            Text("Wrangle Your Scroll, Partner!")
+                            Text(screenTimeManager.isMonitoringActive ? "Pause Monitoring" : "Wrangle Your Scroll, Partner!")
                                 .font(.system(size: 18, weight: .bold))
                                 .foregroundColor(.white)
                                 .padding()
                                 .background(
                                     ZStack {
                                         RoundedRectangle(cornerRadius: 10)
-                                            .fill(Color(hex: "8B4513")) // Saddle Brown
+                                            .fill(screenTimeManager.isMonitoringActive ? Color(hex: "8B0000") : Color(hex: "8B4513"))
                                         RoundedRectangle(cornerRadius: 10)
-                                            .strokeBorder(Color(hex: "CD853F"), lineWidth: 2) // Peru (lighter brown)
+                                            .strokeBorder(screenTimeManager.isMonitoringActive ? Color(hex: "CD5C5C") : Color(hex: "CD853F"), lineWidth: 2)
                                     }
                                 )
                                 .shadow(color: .black.opacity(0.3), radius: 3, x: 1, y: 2)
                         }
                         .padding()
+
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Daily Goal: \(Int(goalMinutes)) min")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundColor(.white)
+                            Slider(value: $goalMinutes, in: 5...360, step: 5)
+                                .tint(Color(hex: "CD853F"))
+                            Button("Save Goal") {
+                                screenTimeManager.setDailyGoal(minutes: Int(goalMinutes))
+                                refreshLatestEventSummary()
+                            }
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundColor(.white)
+                            .padding(.vertical, 6)
+                            .padding(.horizontal, 10)
+                            .background(Color.black.opacity(0.35))
+                            .cornerRadius(8)
+                        }
+                        .padding(.horizontal)
                         
                         // Add test button in debug builds
                         #if DEBUG
@@ -235,6 +272,12 @@ struct ContentView: View {
                 showingTestMiniGame = false
             })
         }
+        .sheet(isPresented: $showOnboarding) {
+            OnboardingView {
+                firstLaunch = false
+                showOnboarding = false
+            }
+        }
         .sheet(isPresented: $showAppSelection) {
             AppSelectionView(selection: Binding<ActivitySelection?>(
                 get: { screenTimeManager.selectedApps },
@@ -243,21 +286,40 @@ struct ContentView: View {
         }
         .onAppear {
             ErrorHandler.shared.log("ContentView appeared", level: .info)
+            screenTimeManager.refreshStatus()
+            goalMinutes = screenTimeManager.dailyGoal / 60
+            showOnboarding = firstLaunch
             
             // Check if we should show the cowboy animation from shared UserDefaults
             checkPendingCowboyAnimation()
+            refreshLatestEventSummary()
             
             // Setup notification observers
             setupNotificationObservers()
+        }
+        .alert("Screen Time Permission Needed", isPresented: $screenTimeManager.shouldShowPermissionAlert) {
+            Button("Open Settings") {
+                openAppSettings()
+            }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text(screenTimeManager.permissionAlertMessage)
         }
         .onDisappear {
             // Remove notification observers
             NotificationCenter.default.removeObserver(self)
         }
+        .onChange(of: showAppSelection) { isPresented in
+            if !isPresented {
+                screenTimeManager.refreshStatus()
+                refreshLatestEventSummary()
+            }
+        }
         .onReceive(NotificationCenter.default.publisher(for: Notification.Name.challengeCompleted)) { _ in
             ErrorHandler.shared.log("Challenge completed notification received", level: .info)
             ranchSystem.earnRanchPlanks(10)
             showSuccessPopup = true
+            refreshLatestEventSummary()
         }
         .withErrorHandling(context: "ContentView")
     }
@@ -280,6 +342,9 @@ struct ContentView: View {
                     withAnimation {
                         showCowboyAnimation = true
                     }
+                    ranchSystem.addPoints(10, reason: "Threshold reached from monitor")
+                    MonitoringEventLog.append(kind: "cowboy_animation", message: "Displayed cowboy animation after threshold event.")
+                    refreshLatestEventSummary()
                 }
             }
         }
@@ -299,6 +364,7 @@ struct ContentView: View {
                     showCowboyAnimation = true
                 }
             }
+            refreshLatestEventSummary()
         }
         
         // Add notification observer for dismissing the cowboy animation
@@ -312,7 +378,33 @@ struct ContentView: View {
                     showCowboyAnimation = false
                 }
             }
+            refreshLatestEventSummary()
         }
+    }
+
+    private func refreshLatestEventSummary() {
+        let latest = MonitoringEventLog.load().last
+        latestEventSummary = latest.map { "\($0.kind): \($0.message)" } ?? "No monitoring events yet."
+    }
+
+    private func statusColor(for state: MonitorState) -> Color {
+        switch state {
+        case .monitoring:
+            return .green
+        case .requestingAuthorization:
+            return .yellow
+        case .error:
+            return .red
+        case .needsAppSelection:
+            return .orange
+        case .idle:
+            return .white
+        }
+    }
+
+    private func openAppSettings() {
+        guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else { return }
+        UIApplication.shared.open(settingsUrl)
     }
 }
 
