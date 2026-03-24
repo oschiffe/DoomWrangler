@@ -1,0 +1,32 @@
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Xcode user-specific files
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Xcode/build artifacts
+DerivedData/
+build/
+Build/
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# Local editor/workspace artifacts
+*.code-workspace
+
+# Local logs and diagnostics
+*_output.txt
+
+# Local APNs payloads
+*.apns
+
+# Generated source assets not used at runtime
+Generated Assets/

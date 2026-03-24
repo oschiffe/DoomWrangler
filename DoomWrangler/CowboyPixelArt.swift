@@ -233,32 +233,6 @@ struct PixelGrid: Equatable {
         ]
     )
     
-    // Frame 5: Cowboy celebrating with hat
-    static let cowboy8x8_celebrating = Self(
-        pixels: [
-            [0, 0, 0, 1, 1, 0, 0, 0],
-            [0, 0, 1, 1, 1, 1, 0, 0],
-            [0, 1, 1, 1, 1, 1, 1, 0],
-            [0, 0, 2, 3, 3, 2, 0, 0],
-            [0, 0, 2, 2, 2, 2, 0, 0],
-            [0, 0, 2, 2, 2, 2, 0, 0],
-            [0, 0, 4, 0, 0, 4, 0, 0],
-            [0, 0, 5, 0, 0, 5, 0, 0]
-        ],
-        colorPalette: [
-            .clear,                // 0: Transparent
-            .brown,                // 1: Dark Brown (hat)
-            Color(red: 1.0, green: 0.8, blue: 0.6),  // 2: Light brown (face)
-            .black,                // 3: Black (eyes)
-            Color(red: 0.24, green: 0.51, blue: 0.75),  // 4: Blue (jeans)
-            Color(hex: "8B4513"),  // 5: Brown (horse)
-            Color(hex: "FFFFFF"),  // 6: White (lasso)
-            Color(hex: "A0522D"),  // 7: Boots
-            Color(hex: "1A1A1A"),  // 8: Boot bottoms
-            Color(hex: "CD5C5C")   // 9: Red bandana
-        ]
-    )
-    
     // Stardew Valley-inspired cow
     static let ranchCow = Self(
         pixels: [
@@ -275,7 +249,7 @@ struct PixelGrid: Equatable {
             [0,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,5,0],
             [0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,5,5,0],
             [0,0,0,0,5,5,5,5,5,5,5,5,5,5,5,5,5,0],
-            [0,0,0,5,5,5,5,5,5,5,5,5,5,0,0,0,0,0],
+            [0,0,0,5,5,5,5,5,5,5,5,5,5,5,5,5,5,0],
             [0,0,0,0,5,0,5,0,0,0,0,5,0,0,0,0,0,0],
             [0,0,0,0,5,0,5,0,0,0,0,5,0,0,0,0,0,0],
             [0,0,0,0,5,0,5,0,0,0,0,5,0,0,0,0,0,0],
@@ -297,7 +271,7 @@ struct PixelGrid: Equatable {
     // Stardew Valley-inspired chicken
     static let ranchChicken = Self(
         pixels: [
-            [0,0,0,0,0,0,0,0,0,0,0,0],
+            [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
             [0,0,0,0,0,11,11,0,0,0,0,0],
             [0,0,0,0,11,6,6,11,0,0,0,0],
             [0,0,0,11,6,6,6,6,11,0,0,0],
@@ -542,7 +516,7 @@ struct PixelGrid: Equatable {
     // MARK: - Cowboy 8x8 Animation Sequence
     
     // Frame 1: Cowboy standing
-    static let cowboy8x8_standing = Self(
+    static let standingCowboy = Self(
         pixels: [
             [0, 0, 1, 1, 1, 1, 0, 0],
             [0, 1, 1, 1, 1, 1, 1, 0],
@@ -635,7 +609,20 @@ struct PixelGrid: Equatable {
         ]
     )
     
-    // Frame 5: Cowboy with lasso above
+    // Frame 5: Cowboy celebrating
+    static let cowboy8x8_celebrating_old = Self(
+        pixels: [
+            [0,0,0,0,0,0,0,0],
+            [0,0,1,1,1,1,0,0],
+            [0,1,0,0,0,0,1,0],
+            [0,1,0,1,1,0,1,0],
+            [0,1,0,0,0,0,1,0],
+            [0,0,1,1,1,1,0,0],
+            [0,0,0,1,1,0,0,0],
+            [0,0,1,0,0,1,0,0]
+        ],
+        colorPalette: [.clear, .brown, .white]
+    )
     
     // Rose art
     static let rose = Self(
@@ -664,7 +651,7 @@ struct PixelGrid: Equatable {
 @MainActor
 struct CowboyPixelArt {
     // Default frame for when a specific frame isn't provided
-    static let defaultFrame = PixelGrid.cowboy8x8_standing
+    static let defaultFrame = PixelGrid.standingCowboy
     
     // Helper to get color from hex code
     static func colorFromHex(_ hex: String) -> Color {
@@ -689,7 +676,7 @@ class CowboyAnimationController: ObservableObject {
     
     // Array of cowboy animation frames
     let frames: [PixelGrid] = [
-        PixelGrid.cowboy8x8_standing,
+        PixelGrid.standingCowboy,
         PixelGrid.frame2,
         PixelGrid.frame3,
         PixelGrid.frame4
@@ -707,20 +694,24 @@ class CowboyAnimationController: ObservableObject {
         // Frame animation timer (switch between frames)
         timer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
             guard let self = self else { return }
-            withAnimation(.easeInOut(duration: 0.1)) {
-                self.currentFrameIndex = (self.currentFrameIndex + 1) % self.frames.count
+            Task { @MainActor in
+                withAnimation(.easeInOut(duration: 0.1)) {
+                    self.currentFrameIndex = (self.currentFrameIndex + 1) % self.frames.count
+                }
             }
         }
         
         // Lasso animation
         lassoTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
             guard let self = self else { return }
-            withAnimation(.linear(duration: 0.05)) {
-                self.lassoRotation += 15
-                
-                // Make the lasso "pulse" slightly
-                let pulseAmount = sin(Double(self.lassoRotation) / 10) * 0.1
-                self.lassoScale = 1.0 + CGFloat(pulseAmount)
+            Task { @MainActor in
+                withAnimation(.linear(duration: 0.05)) {
+                    self.lassoRotation += 15
+                    
+                    // Make the lasso "pulse" slightly
+                    let pulseAmount = sin(Double(self.lassoRotation) / 10) * 0.1
+                    self.lassoScale = 1.0 + CGFloat(pulseAmount)
+                }
             }
         }
         
@@ -848,91 +839,17 @@ class RanchItemArt {
                 .black   // 3: Eyes
             ])
         case .cow:
-            return createPixelGrid(pixels: [
-                [0, 0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 1, 1, 1, 1, 0, 0],
-                [0, 1, 2, 2, 2, 2, 1, 0],
-                [1, 2, 3, 2, 3, 2, 2, 1],
-                [1, 2, 2, 2, 2, 2, 2, 1],
-                [1, 2, 2, 2, 2, 2, 2, 1],
-                [0, 1, 0, 1, 1, 0, 1, 0],
-                [0, 1, 0, 1, 1, 0, 1, 0]
-            ], colorPalette: [
-                .clear,  // 0: Transparent
-                .black,  // 1: Outline
-                .white,  // 2: Body
-                .black   // 3: Eyes
-            ])
-        case .chicken:
-            return createPixelGrid(pixels: [
-                [0, 0, 0, 0, 0, 0, 0, 0],
-            return createPixelGrid(
-                pixels: [
-                    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,6,6,6,6,0,0,0,0,0,0,0],
-                    [0,0,0,0,6,6,6,6,6,6,0,0,0,0,0,0],
-                    [0,0,0,6,6,6,6,6,6,6,6,0,0,0,0,0],
-                    [0,0,0,6,6,3,6,6,3,6,6,0,0,0,0,0],
-                    [0,0,0,6,6,6,6,6,6,6,6,0,0,0,0,0],
-                    [0,0,0,6,6,10,10,10,6,6,0,0,0,0,0],
-                    [0,0,0,0,6,6,6,6,6,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,6,6,6,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,6,0,6,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,6,0,6,0,0,0,0,0,0,0,0]
-                ],
-                colorPalette: [
-                    .clear,     // 0: Transparent
-                    .brown,     // 1: Brown
-                    .black,     // 2: Black
-                    .black,     // 3: Black (eyes)
-                    .blue,      // 4: Blue
-                    .brown,     // 5: Brown
-                    Color(red: 1.0, green: 0.8, blue: 0.8),  // 6: Pink (pig)
-                    .brown,     // 7: Brown
-                    .black,     // 8: Black
-                    .red,       // 9: Red
-                    .red        // 10: Snout
-                ]
-            )
-        case .sheep:
-            return createPixelGrid(
-                pixels: [
-                    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,6,6,6,6,0,0,0,0,0,0,0],
-                    [0,0,0,0,6,6,6,6,6,6,0,0,0,0,0,0],
-                    [0,0,0,6,6,6,6,6,6,6,6,0,0,0,0,0],
-                    [0,0,0,6,6,3,6,6,3,6,6,0,0,0,0,0],
-                    [0,0,0,6,6,6,6,6,6,6,6,0,0,0,0,0],
-                    [0,0,0,6,6,6,6,6,6,6,6,0,0,0,0,0],
-                    [0,0,0,0,6,6,6,6,6,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,6,6,6,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,5,0,5,0,0,0,0,0,0,0,0],
-                    [0,0,0,0,0,5,0,5,0,0,0,0,0,0,0,0]
-                ],
-                colorPalette: [
-                    .clear,     // 0: Transparent
-                    .brown,     // 1: Brown
-                    .black,     // 2: Black
-                    .black,     // 3: Black (eyes)
-                    .blue,      // 4: Blue
-                    .brown,     // 5: Brown (legs)
-                    .white,     // 6: White (wool)
-                    .brown,     // 7: Brown
-                    .black,     // 8: Black
-                    .red,       // 9: Red
-                    .pink       // 10: Pink
-                ]
-            )
-        case .cow:
             return PixelGrid.ranchCow
         case .chicken:
             return PixelGrid.ranchChicken
+        case .horse:
+            return PixelGrid.ranchHorse
+        case .barn:
+            return PixelGrid.ranchBarn
+        case .windmill:
+            return PixelGrid.ranchWindmill
+        case .fence:
+            return PixelGrid.ranchFence
         }
     }
     

@@ -30,15 +30,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
     
-    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
-        ErrorHandler.shared.log("Configuring scene session", level: .debug)
-        return UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
-    }
-    
-    func application(_ application: UIApplication, didDiscardSceneSessions sceneSessions: Set<UISceneSession>) {
-        ErrorHandler.shared.log("Scene sessions discarded: \(sceneSessions.count)", level: .debug)
-    }
-    
     // MARK: - App Lifecycle
     
     func applicationWillEnterForeground(_ application: UIApplication) {
@@ -95,13 +86,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     // Check if we should show the cowboy animation (triggered by extension)
     func checkForCowboyAnimation() {
-        let userDefaults = UserDefaults(suiteName: "group.com.doomteem.DoomWrangler")
+        let userDefaults = UserDefaults(suiteName: AppGroup.identifier)
         
-        if let shouldShow = userDefaults?.bool(forKey: "shouldShowCowboyAnimation"), shouldShow {
+        if let shouldShow = userDefaults?.bool(forKey: SharedDefaultsKey.shouldShowCowboyAnimation), shouldShow {
             ErrorHandler.shared.log("Showing cowboy animation triggered by extension", level: .info)
             
             // Get the time when the limit was reached
-            let lastLimitTime = userDefaults?.double(forKey: "lastLimitReachedTime") ?? 0
+            let lastLimitTime = userDefaults?.double(forKey: SharedDefaultsKey.lastLimitReachedTime) ?? 0
             let lastLimitDate = Date(timeIntervalSince1970: lastLimitTime)
             
             // Only show if it's recent (within the last minute)
@@ -110,11 +101,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 NotificationCenter.default.post(name: Notification.Name.showCowboyAnimation, object: nil)
                 
                 // Reset the flag
-                userDefaults?.set(false, forKey: "shouldShowCowboyAnimation")
+                userDefaults?.set(false, forKey: SharedDefaultsKey.shouldShowCowboyAnimation)
                 userDefaults?.synchronize()
             } else {
                 // Reset old flags
-                userDefaults?.set(false, forKey: "shouldShowCowboyAnimation")
+                userDefaults?.set(false, forKey: SharedDefaultsKey.shouldShowCowboyAnimation)
                 userDefaults?.synchronize()
             }
         }

@@ -26,15 +26,14 @@ final class MonitorTests: XCTestCase {
     }
     
     // Test that the monitor can handle events
-    func testEventDidReach() {
+    func testEventDidReachThreshold() {
         let monitor = DoomWranglerMonitor()
+        let activity = DeviceActivityName("testActivity")
+        let event = DeviceActivityEvent.Name("testEvent")
         
-        // This is a simple test to ensure the method doesn't crash
-        // We can't fully test the behavior since it depends on notifications
-        // which require actual device permissions
-        monitor.eventDidReach(DeviceActivityEvent.Name("timeLimit"))
+        monitor.eventDidReachThreshold(event, activity: activity)
         
-        // If we reach here without crashing, the test passes
-        XCTAssertTrue(true)
+        // We can't easily verify the side effects here,
+        // but we can ensure the method doesn't crash
     }
 } 

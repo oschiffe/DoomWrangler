@@ -55,15 +55,17 @@ struct MicroCowboyView: View {
         stopAnimation() // Ensure no duplicate timers
         
         timer = Timer.scheduledTimer(withTimeInterval: frameRate, repeats: true) { _ in
-            // Use withAnimation with easeInOut for smoother transitions
-            withAnimation(.easeInOut(duration: min(frameRate * 0.7, 0.15))) {
-                currentFrameIndex = (currentFrameIndex + 1) % PixelGrid.cowboy8x8Sequence.count
-                
-                // Add a small scale effect when it's the celebrating frame
-                if PixelGrid.cowboy8x8Sequence[currentFrameIndex] == PixelGrid.cowboy8x8_celebrating {
-                    scale = 1.1
-                } else {
-                    scale = 1.0
+            Task { @MainActor in
+                // Use withAnimation with easeInOut for smoother transitions
+                withAnimation(.easeInOut(duration: min(self.frameRate * 0.7, 0.15))) {
+                    self.currentFrameIndex = (self.currentFrameIndex + 1) % PixelGrid.cowboy8x8Sequence.count
+                    
+                    // Add a small scale effect when it's the celebrating frame
+                    if PixelGrid.cowboy8x8Sequence[self.currentFrameIndex] == PixelGrid.cowboy8x8_celebrating {
+                        self.scale = 1.1
+                    } else {
+                        self.scale = 1.0
+                    }
                 }
             }
         }

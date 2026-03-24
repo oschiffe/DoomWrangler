@@ -268,20 +268,24 @@ struct LassoMiniGame: View {
     private func startGameTimers() {
         // Main game timer - counts down time remaining
         gameTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
-            if timeRemaining > 0 {
-                timeRemaining -= 1
-            } else {
-                endGame()
+            Task { @MainActor in
+                if self.timeRemaining > 0 {
+                    self.timeRemaining -= 1
+                } else {
+                    self.endGame()
+                }
             }
         }
         
         // Target movement timer
         targetTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { timer in
-            moveTargets()
-            
-            // Create new targets occasionally
-            if Int.random(in: 0...100) < 5 {
-                createNewTarget()
+            Task { @MainActor in
+                self.moveTargets()
+                
+                // Create new targets occasionally
+                if Int.random(in: 0...100) < 5 {
+                    self.createNewTarget()
+                }
             }
         }
     }

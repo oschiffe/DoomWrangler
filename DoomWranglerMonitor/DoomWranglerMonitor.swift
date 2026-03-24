@@ -10,6 +10,14 @@ import ManagedSettings
 import UserNotifications
 import SwiftUI
 
+private enum MonitorSharedDefaults {
+    static let appGroupIdentifier = "group.com.doomteem.DoomWrangler"
+    static let selectedApps = "selectedApps"
+    static let shouldShowCowboyAnimation = "shouldShowCowboyAnimation"
+    static let lastLimitReachedTime = "lastLimitReachedTime"
+    static let pendingNotificationType = "pendingNotificationType"
+}
+
 // Main monitor class for the DeviceActivity extension
 class DoomWranglerMonitor: DeviceActivityMonitor {
     // Called when an event reaches its threshold
@@ -25,16 +33,7 @@ class DoomWranglerMonitor: DeviceActivityMonitor {
             // Use Task to handle async operations
             Task {
                 // Get the selected app tokens
-                if let selectedAppTokenData = UserDefaults.standard.data(forKey: "selectedAppTokenIds"),
-                   let selectedAppTokenIds = try? JSONDecoder().decode([String].self, from: selectedAppTokenData) {
-                    
-                    NSLog("DoomWranglerMonitor: Found \(selectedAppTokenIds.count) app tokens to restrict")
-                    
-                    // Apply restrictions
-                    await applyAppRestrictions()
-                } else {
-                    NSLog("DoomWranglerMonitor: No app tokens found in UserDefaults")
-                }
+                await applyAppRestrictions()
                 
                 // Schedule notifications
                 await scheduleNotifications()
@@ -51,8 +50,16 @@ class DoomWranglerMonitor: DeviceActivityMonitor {
     // Apply app restrictions using ManagedSettingsStore
     @MainActor
     private func applyAppRestrictions() {
-        _ = ManagedSettingsStore()
-        NSLog("DoomWranglerMonitor: Restrictions would be applied in a real app")
+        let store = ManagedSettingsStore()
+        let userDefaults = UserDefaults(suiteName: MonitorSharedDefaults.appGroupIdentifier)
+        
+        if let savedData = userDefaults?.data(forKey: MonitorSharedDefaults.selectedApps),
+           let selection = try? JSONDecoder().decode(ActivitySelection.self, from: savedData) {
+            store.shield.applications = selection.applicationTokens
+            NSLog("DoomWranglerMonitor: Successfully applied restrictions to \(selection.count) apps.")
+        } else {
+            NSLog("DoomWranglerMonitor: Could not retrieve selected apps to apply restrictions.")
+        }
     }
     
     // Called when a Device Activity monitoring interval starts
@@ -181,10 +188,10 @@ class DoomWranglerMonitor: DeviceActivityMonitor {
     @MainActor
     private func updateSharedUserDefaults() {
         // Save data to shared UserDefaults
-        let userDefaults = UserDefaults(suiteName: "group.com.doomteem.DoomWrangler")
-        userDefaults?.set(true, forKey: "shouldShowCowboyAnimation")
-        userDefaults?.set(Date().timeIntervalSince1970, forKey: "lastLimitReachedTime")
-        userDefaults?.set("deviceActivityThresholdReached", forKey: "pendingNotificationType")
+        let userDefaults = UserDefaults(suiteName: MonitorSharedDefaults.appGroupIdentifier)
+        userDefaults?.set(true, forKey: MonitorSharedDefaults.shouldShowCowboyAnimation)
+        userDefaults?.set(Date().timeIntervalSince1970, forKey: MonitorSharedDefaults.lastLimitReachedTime)
+        userDefaults?.set("deviceActivityThresholdReached", forKey: MonitorSharedDefaults.pendingNotificationType)
         userDefaults?.synchronize()
         
         NSLog("DoomWranglerMonitor: Data saved to shared UserDefaults")

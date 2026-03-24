@@ -4,16 +4,10 @@ import SwiftUI
 struct StatsView: View {
     @ObservedObject var screenTimeManager: ScreenTimeManager
     @ObservedObject var ranchSystem: RanchSystem
+    @ObservedObject var statsSystem: StatsSystem
     
     @State private var selectedTimeFrame: TimeFrame = .today
     @State private var showingRewardAnimation = false
-    
-    enum TimeFrame: String, CaseIterable {
-        case today = "Today"
-        case week = "Week"
-        case month = "Month"
-        case allTime = "All Time"
-    }
     
     var body: some View {
         ZStack {
@@ -24,14 +18,14 @@ struct StatsView: View {
             VStack(spacing: 20) {
                 // Title with pixel art decoration
                 HStack {
-                    ColorPixelArtView(pixelGrid: RanchItemArt.getArtForType(.cow) ?? PixelGrid.cowboy8x8_standing, pixelSize: 2)
+                    ColorPixelArtView(pixelGrid: RanchItemArt.getArtForType(.cow) ?? PixelGrid.standingCowboy, pixelSize: 2)
                         .frame(width: 80, height: 80)
                     
                     Text("STATS CORRAL")
                         .font(.system(size: 28, weight: .bold, design: .monospaced))
                         .foregroundColor(Color.yellow)
                     
-                    ColorPixelArtView(pixelGrid: RanchItemArt.getArtForType(.cow) ?? PixelGrid.cowboy8x8_standing, pixelSize: 2)
+                    ColorPixelArtView(pixelGrid: RanchItemArt.getArtForType(.cow) ?? PixelGrid.standingCowboy, pixelSize: 2)
                         .frame(width: 80, height: 80)
                         .scaleEffect(x: -1, y: 1) // Flipped to face inward
                 }
@@ -69,7 +63,7 @@ struct StatsView: View {
                         // Screen time card
                         StatCard(
                             title: "SCREEN TIME",
-                            value: formatScreenTime(for: selectedTimeFrame),
+                            value: statsSystem.stats(for: selectedTimeFrame).time,
                             icon: {
                                 ColorPixelArtView(
                                     pixelGrid: PixelGrid.tumbleweed,
@@ -82,7 +76,7 @@ struct StatsView: View {
                         // Ranch points card
                         StatCard(
                             title: "RANCH POINTS",
-                            value: String(getPoints(for: selectedTimeFrame)),
+                            value: String(statsSystem.stats(for: selectedTimeFrame).points),
                             icon: {
                                 ColorPixelArtView(
                                     pixelGrid: PixelGrid.ranchCow,
@@ -224,40 +218,14 @@ struct StatsView: View {
     
     // Format screen time based on the selected time frame
     private func formatScreenTime(for timeFrame: TimeFrame) -> String {
-        let minutes: Int
-        
-        switch timeFrame {
-        case .today:
-            minutes = Int(screenTimeManager.currentUsageTime / 60)
-        case .week:
-            minutes = Int(screenTimeManager.currentUsageTime / 60) * 7 // Simplified example
-        case .month:
-            minutes = Int(screenTimeManager.currentUsageTime / 60) * 30 // Simplified example
-        case .allTime:
-            minutes = Int(screenTimeManager.currentUsageTime / 60) * 60 // Simplified example
-        }
-        
-        if minutes < 60 {
-            return "\(minutes) mins"
-        } else {
-            let hours = minutes / 60
-            let remainingMinutes = minutes % 60
-            return "\(hours)h \(remainingMinutes)m"
-        }
+        let stats = statsSystem.stats(for: timeFrame)
+        return stats.time
     }
     
     // Get points based on the selected time frame
     private func getPoints(for timeFrame: TimeFrame) -> Int {
-        switch timeFrame {
-        case .today:
-            return 50 // Example value
-        case .week:
-            return 250 // Example value
-        case .month:
-            return 1200 // Example value
-        case .allTime:
-            return ranchSystem.points
-        }
+        let stats = statsSystem.stats(for: timeFrame)
+        return stats.points
     }
     
     // Check if the user has already claimed their daily reward
@@ -324,7 +292,8 @@ struct StatsView_Previews: PreviewProvider {
     static var previews: some View {
         StatsView(
             screenTimeManager: ScreenTimeManager.shared,
-            ranchSystem: RanchSystem()
+            ranchSystem: RanchSystem(),
+            statsSystem: StatsSystem()
         )
     }
 } 

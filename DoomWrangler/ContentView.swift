@@ -83,7 +83,6 @@ struct ContentView: View {
                             VStack(spacing: 5) {
                                 // Showcase the MicroCowboyView above the title
                                 if showCowboyAnimation {
-                                    // Temporarily commenting out until MicroCowboyView is properly included
                                     MicroCowboyView(pixelSize: 12)
                                         .padding(.bottom, 10)
                                 }
@@ -156,7 +155,7 @@ struct ContentView: View {
                     .tag(1)
                     
                     // Stats Tab
-                    StatsView(screenTimeManager: screenTimeManager, ranchSystem: ranchSystem)
+                    StatsView(screenTimeManager: screenTimeManager, ranchSystem: ranchSystem, statsSystem: statsSystem)
                     .tabItem {
                         Image(systemName: "chart.bar.fill")
                         Text("Stats")
@@ -265,17 +264,17 @@ struct ContentView: View {
     
     // Check if there's a pending cowboy animation request
     private func checkPendingCowboyAnimation() {
-        if let userDefaults = UserDefaults(suiteName: "group.com.doomteem.DoomWrangler"),
-           userDefaults.bool(forKey: "shouldShowCowboyAnimation") {
+        if let userDefaults = UserDefaults(suiteName: AppGroup.identifier),
+           userDefaults.bool(forKey: SharedDefaultsKey.shouldShowCowboyAnimation) {
             
             // Only show if it happened in the last 5 minutes
-            if let lastTime = userDefaults.object(forKey: "lastLimitReachedTime") as? TimeInterval {
+            if let lastTime = userDefaults.object(forKey: SharedDefaultsKey.lastLimitReachedTime) as? TimeInterval {
                 let timeSince = Date().timeIntervalSince1970 - lastTime
                 if timeSince < 300 { // 5 minutes
                     ErrorHandler.shared.log("Showing pending cowboy animation", level: .debug)
                     
                     // Clear the flag and show animation
-                    userDefaults.set(false, forKey: "shouldShowCowboyAnimation")
+                    userDefaults.set(false, forKey: SharedDefaultsKey.shouldShowCowboyAnimation)
                     userDefaults.synchronize()
                     
                     withAnimation {

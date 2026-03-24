@@ -46,6 +46,7 @@ class ScreenTimeManager: ObservableObject, @unchecked Sendable {
     private var timer: Timer?
     private var authorizationCenter = AuthorizationCenter.shared
     private var ranchSystem = RanchSystem()
+    private var statsSystem = StatsSystem()
     
     // Initialize with default values
     private init() {
@@ -54,19 +55,29 @@ class ScreenTimeManager: ObservableObject, @unchecked Sendable {
         setupTimer()
     }
     
-    // Setup timer for periodic usage updates
+    // Setup timer for periodic usage updates.
+    // Real usage enforcement comes from DeviceActivity extension callbacks.
+    // This timer is retained only for debug simulation and local stats display.
     private func setupTimer() {
         ErrorHandler.shared.log("Setting up usage timer", level: .debug)
         timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
-            self?.updateUsageTime()
+            Task { @MainActor in
+                #if DEBUG
+                self?.updateUsageTime(simulateUsage: true)
+                #endif
+            }
         }
     }
     
     // Update current usage time
-    private func updateUsageTime() {
-        // This would typically come from the DeviceActivity API, but we'll simulate for now
-        currentUsageTime += 60 // Add one minute
+    private func updateUsageTime(simulateUsage: Bool = false) {
+        if simulateUsage {
+            currentUsageTime += 60 // DEBUG-only simulation path
+        }
         ErrorHandler.shared.log("Updated usage time: \(currentUsageTime / 60) minutes", level: .debug)
+        
+        // Record today's stats
+        statsSystem.recordToday(screenTime: currentUsageTime, points: ranchSystem.points)
         
         // Check if we need to send notifications
         checkBreakNotifications()
@@ -98,9 +109,12 @@ class ScreenTimeManager: ObservableObject, @unchecked Sendable {
             return
         }
         
-        // Save selected apps to UserDefaults for the monitor extension to access
-        if let encodedSelection = try? JSONEncoder().encode(selectedApps.applicationTokens.map { $0.id }) {
-            UserDefaults.standard.set(encodedSelection, forKey: "selectedAppTokenIds")
+        // Persist selection in app-group defaults so the DeviceActivity extension
+        // can enforce shielding using the exact same selection payload.
+        let userDefaults = UserDefaults(suiteName: AppGroup.identifier)
+        if let encodedSelection = try? JSONEncoder().encode(selectedApps) {
+            userDefaults?.set(encodedSelection, forKey: SharedDefaultsKey.selectedApps)
+            userDefaults?.synchronize()
         }
         
         // Set up DeviceActivityCenter
@@ -111,7 +125,6 @@ class ScreenTimeManager: ObservableObject, @unchecked Sendable {
             repeats: true
         )
         
-        let deviceActivityName = DeviceActivityName("DoomWranglerMonitoring")
         let deviceActivityEvent = DeviceActivityEvent(
             applications: selectedApps.applicationTokens,
             threshold: DateComponents(minute: Int(dailyGoal / 60))
@@ -119,7 +132,7 @@ class ScreenTimeManager: ObservableObject, @unchecked Sendable {
         
         do {
             try center.startMonitoring(
-                deviceActivityName,
+                MonitoringConfig.activityName,
                 during: schedule,
                 events: [
                     .screenTime: deviceActivityEvent
@@ -179,8 +192,7 @@ class ScreenTimeManager: ObservableObject, @unchecked Sendable {
         
         // Stop DeviceActivityCenter monitoring
         let center = DeviceActivityCenter()
-        let deviceActivityName = DeviceActivityName("DoomWranglerMonitoring")
-        center.stopMonitoring([deviceActivityName])
+        center.stopMonitoring([MonitoringConfig.activityName])
         
         ErrorHandler.shared.log("Monitoring stopped", level: .info)
     }
@@ -389,8 +401,6 @@ extension AuthorizationStatus {
             return "Approved"
         case .denied:
             return "Denied"
-        @unknown default:
-            return "Unknown"
         }
     }
 }

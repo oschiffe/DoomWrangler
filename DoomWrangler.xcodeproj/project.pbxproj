@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -20,6 +20,8 @@
 		474889B37EB4B06124B86952 /* AppSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5FD843C47505E03377A06DF /* AppSelectionView.swift */; };
 		5C03CEFECB21E92D99EAF157 /* DoomWranglerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDEAB979BD8967D84FA6E6D0 /* DoomWranglerApp.swift */; };
 		61E65809715C71ABA75F3ACC /* WesternBackgroundGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E95922299FB40734680A6C0 /* WesternBackgroundGenerator.swift */; };
+		63B238A22E22BD260038D061 /* DoomWranglerMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF480B2A6F29134B6C35F279 /* DoomWranglerMonitor.swift */; };
+		63B238A32E22BD260038D061 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71BD60FCF113DC2AD7675AFF /* Models.swift */; };
 		673C32492781D6771106EB36 /* CowboyAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ADC0315CC579B5525A91117 /* CowboyAnimationView.swift */; };
 		71526BFC09493509641D539F /* ErrorHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634BD4431E1EAAD0F3569DE7 /* ErrorHandler.swift */; };
 		71A5A62BCBDB7608CFF05569 /* ScreenTimeManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96C5ED5B791BFA8DCA3E93F4 /* ScreenTimeManagerTests.swift */; };
@@ -31,6 +33,7 @@
 		8D981CE0A611E9A1C71FE0D1 /* RanchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB0C43D77831FF4E42DD328 /* RanchView.swift */; };
 		96CB7D868DDBA4C6E40273F6 /* CowboyPixelArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E11157C526E1188BBFF9E85 /* CowboyPixelArt.swift */; };
 		A20F8C565579481970E9D5A0 /* UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10DA936BCC51136E3609A958 /* UITests.swift */; };
+		AAAAAAAAAABBBBBBBBBBCC /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71BD60FCF113DC2AD7675AFF /* Models.swift */; };
 		B8E9150F053BD0F94DC87B0C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B53862AF63158E0DFB495E52 /* Assets.xcassets */; };
 		BD48097B121070F89234F5CE /* NotificationNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6CDDCAB92D7E2CBCAB97676 /* NotificationNames.swift */; };
 		BDB40C0D49F7F5FFFBE6D458 /* SampleApps.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F17507F81A92082C584065 /* SampleApps.swift */; };
@@ -95,9 +98,9 @@
 		53DDD9263E08D28431445E37 /* MicroCowboyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicroCowboyView.swift; sourceTree = "<group>"; };
 		59391596A3134A5428035C32 /* RanchItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RanchItemView.swift; sourceTree = "<group>"; };
 		59CC55C43509E802CAD5B992 /* DoomWranglerMonitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DoomWranglerMonitor.entitlements; sourceTree = "<group>"; };
-		613125FCAF900CAFC13591C6 /* DoomWrangler.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DoomWrangler.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		613125FCAF900CAFC13591C6 /* DoomWrangler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DoomWrangler.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		634BD4431E1EAAD0F3569DE7 /* ErrorHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorHandler.swift; sourceTree = "<group>"; };
-		6F98CFF7A6F009E7ADE0AD72 /* DoomWranglerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DoomWranglerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F98CFF7A6F009E7ADE0AD72 /* DoomWranglerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DoomWranglerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		71954F0DCE7B034EF9184F55 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		71BD60FCF113DC2AD7675AFF /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		7340D86159EA9E2B64026921 /* BackgroundImageGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundImageGenerator.swift; sourceTree = "<group>"; };
@@ -114,7 +117,7 @@
 		C45E961352C6551FDEEFD39E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C6F17507F81A92082C584065 /* SampleApps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleApps.swift; sourceTree = "<group>"; };
 		CCEB6803A201D7D5FDAE89D4 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		CE85937A6E5E7505D962AB26 /* DoomWranglerMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DoomWranglerMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CE85937A6E5E7505D962AB26 /* DoomWranglerMonitor.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DoomWranglerMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D5FD843C47505E03377A06DF /* AppSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSelectionView.swift; sourceTree = "<group>"; };
 		DDEAB979BD8967D84FA6E6D0 /* DoomWranglerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoomWranglerApp.swift; sourceTree = "<group>"; };
 		E1C24BE344CE545063221561 /* RanchSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RanchSystemTests.swift; sourceTree = "<group>"; };
@@ -238,6 +241,7 @@
 			);
 			dependencies = (
 				0CC372D25AF9A520EF034C01 /* PBXTargetDependency */,
+				F78A7244F5648B6CDE7690A8 /* PBXTargetDependency */,
 			);
 			name = DoomWranglerTests;
 			productName = DoomWranglerTests;
@@ -284,7 +288,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1640;
 				TargetAttributes = {
 					64680E1ED22FB32138E94C2F = {
 						DevelopmentTeam = L3GNJK6833;
@@ -370,6 +374,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BF824E93FA8896180CF6B550 /* DoomWranglerMonitor.swift in Sources */,
+				AAAAAAAAAABBBBBBBBBBCC /* Models.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -382,6 +387,8 @@
 				D9DE2B4D07689C7BF7FECCB7 /* RanchSystemTests.swift in Sources */,
 				71A5A62BCBDB7608CFF05569 /* ScreenTimeManagerTests.swift in Sources */,
 				A20F8C565579481970E9D5A0 /* UITests.swift in Sources */,
+				63B238A22E22BD260038D061 /* DoomWranglerMonitor.swift in Sources */,
+				63B238A32E22BD260038D061 /* Models.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -405,7 +412,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = L3GNJK6833;
 				INFOPLIST_FILE = DoomWranglerTests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -454,8 +460,10 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = L3GNJK6833;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -510,8 +518,10 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = L3GNJK6833;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -542,7 +552,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = DoomWranglerMonitor/DoomWranglerMonitor.entitlements;
-				DEVELOPMENT_TEAM = L3GNJK6833;
 				INFOPLIST_FILE = DoomWranglerMonitor/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -561,7 +570,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = DoomWrangler.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = L3GNJK6833;
 				INFOPLIST_FILE = DoomWrangler/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -577,7 +585,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = DoomWranglerMonitor/DoomWranglerMonitor.entitlements;
-				DEVELOPMENT_TEAM = L3GNJK6833;
 				INFOPLIST_FILE = DoomWranglerMonitor/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -596,7 +603,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = DoomWrangler.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = L3GNJK6833;
 				INFOPLIST_FILE = DoomWrangler/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -612,7 +618,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = L3GNJK6833;
 				INFOPLIST_FILE = DoomWranglerTests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

@@ -37,26 +37,10 @@ struct CowboyAnimationView: View {
             if showingMultipleCowboys {
                 // Top row of cowboys
                 HStack(spacing: 30) {
-                    // Replace with MicroCowboyView once it's included in the target
                     MicroCowboyView(pixelSize: 10, frameRate: 0.15)
-                    
-                    Image(systemName: "person.circle.fill") // Placeholder
-                        .resizable()
-                        .frame(width: 30, height: 30)
-                    
-                    // MicroCowboyView(pixelSize: 10, frameRate: 0.17)
-                    
-                    Image(systemName: "person.circle.fill") // Placeholder
-                        .resizable()
-                        .frame(width: 30, height: 30)
-                    
-                    // MicroCowboyView(pixelSize: 10, frameRate: 0.14)
-                    
-                    Image(systemName: "person.circle.fill") // Placeholder
-                        .resizable()
-                        .frame(width: 30, height: 30)
-                    
-                    // MicroCowboyView(pixelSize: 10, frameRate: 0.16)
+                    MicroCowboyView(pixelSize: 10, frameRate: 0.17)
+                    MicroCowboyView(pixelSize: 10, frameRate: 0.14)
+                    MicroCowboyView(pixelSize: 10, frameRate: 0.16)
                 }
                 .padding()
             }
@@ -67,15 +51,10 @@ struct CowboyAnimationView: View {
                 // Main cowboy animation
                 VStack {
                     // Main cowboy animation
-                    ZStack {
-                        // Main cowboy animation (temporarily using system icon until MicroCowboyView is fixed)
-                        // MicroCowboyView(pixelSize: 20, frameRate: 0.18)
-                        
-                        Image(systemName: "person.circle.fill") // Placeholder
-                            .resizable()
-                            .frame(width: 100, height: 100)
-                            .foregroundColor(.white)
-                    }
+                    MicroCowboyView(pixelSize: 20, frameRate: 0.18)
+                        .scaleEffect(scale)
+                        .rotationEffect(.degrees(rotation))
+                        .opacity(opacity)
                     
                     // Message text
                     Text("Wrangle your scroll, partner!")
